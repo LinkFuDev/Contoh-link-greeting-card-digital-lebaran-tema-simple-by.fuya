@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Surprise Idul Fitri</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body { margin: 0; background: #1a2a6c; height: 100vh; display: flex; justify-content: center; align-items: center; font-family: sans-serif; color: white; overflow: hidden; }
+        
+        #envelope { cursor: pointer; padding: 40px; border: 2px solid white; border-radius: 15px; transition: 0.3s; }
+        #envelope:hover { background: rgba(255,255,255,0.1); }
+        
+        #card { display: none; background: white; color: #b21f1f; padding: 50px; border-radius: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        
+        .watermark { position: absolute; bottom: 20px; opacity: 0.5; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+    <div id="envelope" onclick="openCard()">
+        <h2>Klik untuk Buka Pesan ✉️</h2>
+    </div>
+
+    <div id="card">
+        <h5>Kami mengucapkan Selamat Idul Fitri 1447 H</h5>
+        <p>Minal aidzin wal faizin, mohon maaf lahir dan batin.</p>
+        <p>Fuya dan Keluarga</p>
+    </div>
+
+    <div class="watermark">by.fuya | 2026</div>
+
+    <script>
+        function openCard() {
+            document.getElementById('envelope').style.display = 'none';
+            document.getElementById('card').style.display = 'block';
+            
+            // Efek Confetti
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        }
+    </script>
+</body>
+</html>
